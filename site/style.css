@@ -1,4 +1,4 @@
-:root{color-scheme:light;--ink:#0b1630;--sky:#849bc1;--ice:#f3f5fc;--sheet:#f3f5fc;--fill:#22407a;--hot:#b3261e}
+:root{color-scheme:light;--ink:#0b1630;--sky:#c7d1e4;--ice:#f3f5fc;--sheet:#f3f5fc;--fill:#22407a;--hot:#b3261e}
 @font-face{font-family:"Bowlby One";src:url(fonts/bowlby.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
 *{box-sizing:border-box;min-width:0}
@@ -11,7 +11,7 @@ button,select{font:inherit;color:inherit;border:0;background:none;cursor:pointer
 
 /* The photo is 4:5 and always fills the height, so everything is placed by
    percentage of it: numbers on the open ice, the penguin (72-77% down) clear, +1 below. */
-main{position:relative;height:100%;min-height:460px;width:min(100%,max(80vh,368px));margin:auto;overflow:hidden;background:url(photo.jpg) 46% 50%/cover no-repeat}
+main{position:relative;height:100%;min-height:460px;width:min(100%,max(80vh,368px));margin:auto;overflow:hidden;background:linear-gradient(#f3f5fc99,#f3f5fc99),url(photo.jpg) 46% 50%/cover no-repeat}
 #day{position:absolute;z-index:1;top:calc(12px + env(safe-area-inset-top));right:16px;appearance:none;-webkit-appearance:none;height:44px;max-width:210px;padding:0 34px 0 16px;border-radius:22px;font-size:16px;font-weight:700;text-overflow:ellipsis;
 background:#f3f5fcd9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%230b1630' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E") no-repeat right 14px center}
 #day.past{background-color:var(--hot);color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E")}
@@ -21,7 +21,7 @@ background:#f3f5fcd9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/200
 #open i{width:min(44vw,180px);height:4px;border-radius:2px;margin:2.2vh 0;background:currentColor}
 #count{font-size:min(calc(80vw / max(var(--n,1),2)),9vh,84px)}
 .foot{position:absolute;inset:79% 0 env(safe-area-inset-bottom);display:grid;place-items:center}
-#add{width:clamp(72px,14vh,124px);aspect-ratio:1;padding:0;border-radius:50%;background:var(--ice);font-size:clamp(28px,5.4vh,46px);box-shadow:0 5px 0 #0b163040;transition:transform .08s,box-shadow .08s}
+#add{width:clamp(72px,14vh,124px);aspect-ratio:1;padding:0;border-radius:50%;background:var(--ink);color:var(--ice);font-size:clamp(28px,5.4vh,46px);box-shadow:0 5px 0 #0b163040;transition:transform .08s,box-shadow .08s}
 #add:active{transform:translateY(4px);box-shadow:0 1px 0 #0b163040}
 #undo{position:absolute;left:calc(50% + clamp(36px,7vh,62px) + 10px);height:44px;padding:0 12px;font-weight:700}
 #msg{position:absolute;inset:auto 16px 68%;margin:0;font-size:15px;font-weight:700;text-align:center}
