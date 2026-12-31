@@ -1,4 +1,4 @@
-:root{color-scheme:light;--ink:#0b1630;--sky:#c7d1e4;--ice:#f3f5fc;--sheet:#f3f5fc;--fill:#22407a;--hot:#b3261e}
+:root{color-scheme:dark;--ink:#eef2fc;--night:#0a1226;--sky:#0e1936;--sheet:#141f3b;--fill:#b9c8ea;--hot:#b3261e}
 @font-face{font-family:"Bowlby One";src:url(fonts/bowlby.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
 *{box-sizing:border-box;min-width:0}
@@ -11,25 +11,25 @@ button,select{font:inherit;color:inherit;border:0;background:none;cursor:pointer
 
 /* The photo is 4:5 and always fills the height, so everything is placed by
    percentage of it: numbers on the open ice, the penguin (72-77% down) clear, +1 below. */
-main{position:relative;height:100%;min-height:460px;width:min(100%,max(80vh,368px));margin:auto;overflow:hidden;background:linear-gradient(#f3f5fc99,#f3f5fc99),url(photo.jpg) 46% 50%/cover no-repeat}
+main{position:relative;height:100%;min-height:460px;width:min(100%,max(80vh,368px));margin:auto;overflow:hidden;background:linear-gradient(#1c2a48,#35486c 36%,#2d3d5e 70%,#1d2a46),url(photo.jpg) 46% 50%/cover no-repeat;background-blend-mode:multiply}
 #day{position:absolute;z-index:1;top:calc(12px + env(safe-area-inset-top));right:16px;appearance:none;-webkit-appearance:none;height:44px;max-width:210px;padding:0 34px 0 16px;border-radius:22px;font-size:16px;font-weight:700;text-overflow:ellipsis;
-background:#f3f5fcd9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%230b1630' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E") no-repeat right 14px center}
+background:#0a1226a6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23eef2fc' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E") no-repeat right 14px center}
 #day.past{background-color:var(--hot);color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E")}
-#day option{color:var(--ink);background:#fff}
+#day option{color:var(--ink);background:var(--sheet)}
 #open{position:absolute;inset:33% 12px 29.5%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;border-radius:24px}
 #total{font-size:min(calc(92vw / max(var(--n,1),2)),16vh,150px)}
 #open i{width:min(44vw,180px);height:4px;border-radius:2px;margin:2.2vh 0;background:currentColor}
 #count{font-size:min(calc(80vw / max(var(--n,1),2)),9vh,84px)}
 .foot{position:absolute;inset:79% 0 env(safe-area-inset-bottom);display:grid;place-items:center}
-#add{width:clamp(72px,14vh,124px);aspect-ratio:1;padding:0;border-radius:50%;background:var(--ink);color:var(--ice);font-size:clamp(28px,5.4vh,46px);box-shadow:0 5px 0 #0b163040;transition:transform .08s,box-shadow .08s}
-#add:active{transform:translateY(4px);box-shadow:0 1px 0 #0b163040}
+#add{width:clamp(72px,14vh,124px);aspect-ratio:1;padding:0;border-radius:50%;background:var(--ink);color:var(--night);font-size:clamp(28px,5.4vh,46px);box-shadow:0 5px 0 #0008;transition:transform .08s,box-shadow .08s}
+#add:active{transform:translateY(4px);box-shadow:0 1px 0 #0008}
 #undo{position:absolute;left:calc(50% + clamp(36px,7vh,62px) + 10px);height:44px;padding:0 12px;font-weight:700}
 #msg{position:absolute;inset:auto 16px 68%;margin:0;font-size:15px;font-weight:700;text-align:center}
 [hidden]{display:none!important}
 
 dialog{width:min(440px,100%);max-width:100%;max-height:100%;margin:auto auto 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom));border:0;border-radius:26px 26px 0 0;background:var(--sheet);color:var(--ink);overflow-y:auto}
 @media(min-width:600px){dialog{margin:auto;border-radius:26px}}
-dialog::backdrop{background:#0b142a99}
+dialog::backdrop{background:#04081499}
 .bar{display:flex;align-items:center;gap:4px}
 .bar h2{flex:1;margin:0;font:700 20px/1.2 Figtree,system-ui,sans-serif}
 .bar button,.edit button{flex:none;width:44px;height:44px;border-radius:50%;font-size:24px;line-height:1}
@@ -39,13 +39,13 @@ dialog::backdrop{background:#0b142a99}
 .grid span{font-size:13px;padding:4px 0}
 .grid button{height:52px;padding:3px 0;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;line-height:1.2}
 .grid button b{font-size:20px;line-height:1.1}
-.grid .has{background:var(--fill);color:#fff}
+.grid .has{background:var(--fill);color:var(--night)}
 .grid .on{box-shadow:inset 0 0 0 3px var(--ink)}
 .grid .has.on{box-shadow:0 0 0 2px var(--sheet),0 0 0 4px var(--fill)}
 .grid button:disabled{opacity:.35;cursor:default}
 .edit{display:flex;align-items:center;gap:10px;margin-top:14px}
 .edit p{flex:1;margin:0;font-weight:700}
-.edit button{background:var(--fill);color:#fff;font-weight:700}
+.edit button{background:var(--fill);color:var(--night);font-weight:700}
 #n{min-width:1.6em;text-align:center;font-size:24px}
 .keep{display:flex;align-items:center;gap:4px;margin:10px -12px 0}
 .keep button{height:44px;padding:0 12px;font-weight:700}
