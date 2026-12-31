@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { add, back, clean, first, key, total } from '../site/js/logic.js';
+import { add, back, clean, key, total } from '../site/js/logic.js';
 
 test('adding and removing never goes below zero', () => {
   let c = add({}, '2026-12-31', 1);
@@ -9,10 +9,9 @@ test('adding and removing never goes below zero', () => {
   c = add(add(add(c, '2026-12-31', -1), '2026-12-31', -1), '2026-12-31', -1);
   assert.deepEqual(c, {});
 });
-test('total and first date', () => {
+test('total adds every day', () => {
   const c = { '2027-01-02': 3, '2026-12-31': 2 };
   assert.equal(total(c), 5);
-  assert.equal(first(c), '2026-12-31');
 });
 test('days back cross years and clock changes', () => {
   assert.equal(back('2027-01-01', 1), '2026-12-31');

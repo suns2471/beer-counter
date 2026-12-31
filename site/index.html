@@ -17,13 +17,11 @@
 <body>
 
 <header>
-  <h1>Beer counter</h1>
   <select id="day" aria-label="Date to log beers on"></select>
 </header>
 
 <main id="glass">
-  <button id="open" aria-haspopup="dialog"><span id="total" class="big">0</span><span id="since">&nbsp;</span></button>
-  <p id="count">&nbsp;</p>
+  <button id="open" aria-haspopup="dialog"><span id="total" class="big">0</span><i></i><span id="count" class="big">0</span></button>
   <div>
     <button id="add" class="big" aria-label="Add one beer">+1</button>
     <div class="foot"><button id="undo" hidden>Undo</button><p id="msg" role="status"></p></div>

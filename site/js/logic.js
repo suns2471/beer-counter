@@ -20,4 +20,3 @@ export function add(counts, k, by) {
   return out;
 }
 export const total = (counts) => Object.values(counts).reduce((s, n) => s + n, 0);
-export const first = (counts) => Object.keys(counts).sort()[0];

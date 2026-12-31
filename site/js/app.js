@@ -1,4 +1,4 @@
-import { add, back, clean, date, first, key, total } from './logic.js';
+import { add, back, clean, date, key, total } from './logic.js';
 
 const $ = (i) => document.getElementById(i);
 const STORE = 'beer-counter:counts'; // other apps share this web address, so keep the prefix
@@ -28,19 +28,20 @@ const logDay = () => sel || today;
 
 function menu() {
   $('day').replaceChildren(...Array.from({ length: 15 }, (_, i) => {
-    const k = back(today, i), md = fmt(k, { month: 'short', day: 'numeric' });
-    return new Option(i === 0 ? `Today, ${md}` : i === 1 ? `Yesterday, ${md}` : short(k), k);
+    const k = back(today, i);
+    return new Option(short(k), k);
   }));
   if (sel && ![...$('day').options].some((o) => o.value === sel)) sel = null;
   $('day').value = logDay();
 }
 
 function draw() {
-  const n = total(counts), k = logDay(), start = first(counts);
-  $('total').textContent = num(n);
-  $('total').style.setProperty('--n', num(n).length);
-  $('since').textContent = start ? `${n === 1 ? 'beer' : 'beers'} since ${fmt(start, { month: 'short', day: 'numeric', year: 'numeric' })}` : 'beers so far';
-  $('count').textContent = `${num(counts[k] || 0)} ${sel ? `on ${short(sel)}` : 'today'}`;
+  const n = total(counts), k = logDay(), here = counts[k] || 0;
+  for (const [id, v] of [['total', n], ['count', here]]) {
+    $(id).textContent = num(v);
+    $(id).style.setProperty('--n', num(v).length);
+  }
+  $('open').setAttribute('aria-label', `${beers(n)} in total, ${num(here)} on ${short(k)}. Open calendar`);
   $('day').classList.toggle('past', !!sel);
   $('msg').textContent = message;
   $('undo').hidden = !!message || !last || !counts[last];
@@ -66,18 +67,15 @@ function calendar() {
   $('less').disabled = !counts[pick];
 }
 
-function fizz() {
-  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-  for (let i = 0; i < 9; i++) {
-    const b = document.createElement('i'), s = 6 + Math.random() * 16;
-    b.className = 'bub';
-    b.style.cssText = `width:${s}px;height:${s}px;left:${5 + Math.random() * 90}%`;
-    $('glass').append(b);
-    b.animate([{ transform: 'none', opacity: .9 }, { transform: `translateY(-${$('glass').clientHeight}px)`, opacity: .5 }], { duration: 900 + Math.random() * 900, easing: 'ease-in' }).onfinish = () => b.remove();
-  }
-}
-
-$('add').onclick = () => { tick(); last = logDay(); change(last, 1); fizz(); };
+// Undo shows for a few seconds after a tap, then clears.
+let undoTimer = 0;
+$('add').onclick = () => {
+  tick();
+  last = logDay();
+  change(last, 1);
+  clearTimeout(undoTimer);
+  undoTimer = setTimeout(() => { last = null; draw(); }, 6000);
+};
 $('undo').onclick = () => { const k = last; last = null; change(k, -1); };
 $('day').onchange = (e) => { sel = e.target.value === today ? null : e.target.value; last = null; draw(); };
 
